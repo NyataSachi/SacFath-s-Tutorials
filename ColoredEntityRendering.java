@@ -24,11 +24,11 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 @EventBusSubscriber(Dist.CLIENT)
-public class AnAbnormalColoredRenderer<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
+public class ColoredEntityRendering<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
 	private final Function<S, Identifier> textureGetter;
 	private final Modelserpent_head model; // Custom Model
 
-	public AnAbnormalColoredRenderer(
+	public ColoredEntityRendering(
             RenderLayerParent<S, M> parent,
             Function<S, Identifier> textureGetter) {
         super(parent);
@@ -36,7 +36,7 @@ public class AnAbnormalColoredRenderer<S extends LivingEntityRenderState, M exte
     }
 	/*
 	Custom Model Rendering
-    public AnAbnormalColoredRenderer(
+    public ColoredEntityRendering(
             RenderLayerParent<S, M> parent,
             Function<S, Identifier> textureGetter,
             ModelPart root) {
@@ -103,13 +103,13 @@ public class AnAbnormalColoredRenderer<S extends LivingEntityRenderState, M exte
     */
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static void addLayer(LivingEntityRenderer renderer) {
-        renderer.addLayer(new AnAbnormalColoredRenderer<>(renderer, renderer::getTextureLocation));
+        renderer.addLayer(new ColoredEntityRendering<>(renderer, renderer::getTextureLocation));
     }
     /*
     Custom Model Rendering
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static void addLayer(LivingEntityRenderer renderer, ModelPart root) {
-        renderer.addLayer(new AnAbnormalColoredRenderer<>(renderer, renderer::getTextureLocation, root));
+        renderer.addLayer(new ColoredEntityRendering<>(renderer, renderer::getTextureLocation, root));
     }
     */
 }
